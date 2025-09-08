@@ -1,38 +1,381 @@
-.App {
-  text-align: center;
+/* Additional styles for the Reminder App */
+
+/* Base styles for mobile-first approach */
+body {
+  overscroll-behavior: contain; /* Prevents pull-to-refresh on mobile */
+  touch-action: manipulation; /* Improves touch response */
+  -webkit-tap-highlight-color: transparent; /* Removes tap highlight on iOS */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.app-container {
+  max-width: 100%;
+  padding: 15px;
+  margin: 0 auto;
+  box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Task item styling */
+.task-item {
+  position: relative;
+  border-left: 4px solid #6c5ce7;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.task-item.completed {
+  border-left-color: #2ecc71;
+  opacity: 0.8;
+}
+
+.task-item.overdue {
+  border-left-color: #e74c3c;
+}
+
+.task-item.due-soon {
+  border-left-color: #f39c12;
+}
+
+.task-content {
+  flex: 1;
+  padding-right: 10px;
+}
+
+.task-title {
+  font-weight: bold;
+  margin-bottom: 5px;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.task-description {
+  margin-bottom: 10px;
+  color: #666;
+  word-break: break-word;
+}
+
+.task-meta {
+  display: flex;
+  font-size: 0.85rem;
+  color: #777;
+  margin-top: 5px;
+}
+
+.task-meta div {
+  margin-right: 15px;
+}
+
+/* Priority badges */
+.priority-badge {
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+
+.priority-high {
+  background-color: #e74c3c !important;
+}
+
+.priority-medium {
+  background-color: #f39c12 !important;
+}
+
+.priority-low {
+  background-color: #3498db !important;
+}
+
+/* Task actions */
+.task-actions {
+  display: flex;
+  align-items: center;
+}
+
+.btn-action {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-left: 5px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  transition: all 0.2s ease;
+}
+
+.btn-complete {
+  background-color: #2ecc71;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.btn-edit {
+  background-color: #3498db;
+  color: white;
 }
 
-@keyframes App-logo-spin {
+.btn-delete {
+  background-color: #e74c3c;
+  color: white;
+}
+
+/* Notification styling */
+.notification {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #6c5ce7;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 5px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  max-width: 350px;
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+@keyframes slideIn {
   from {
-    transform: rotate(0deg);
+    transform: translateY(100px);
+    opacity: 0;
   }
   to {
-    transform: rotate(360deg);
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.notification-close {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.notification-title {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.notification-message {
+  font-size: 0.9rem;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6c5ce7;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5649c0;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Apply animations to elements */
+.task-item {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Button hover effects */
+button:hover {
+  transform: scale(1.05);
+  transition: transform 0.2s ease;
+}
+
+/* Focus styles for accessibility */
+input:focus, textarea:focus, select:focus {
+  border-color: #6c5ce7 !important;
+  box-shadow: 0 0 0 0.2rem rgba(108, 92, 231, 0.25) !important;
+}
+
+/* Custom checkbox styling */
+input[type="checkbox"] {
+  accent-color: #6c5ce7;
+}
+
+/* Swipe hint styling */
+.swipe-hint {
+  font-size: 0.7rem;
+  color: #999;
+  text-align: center;
+  margin-top: 8px;
+  display: none;
+}
+
+/* Notification settings */
+.notification-settings {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.notification-settings button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 20px;
+  padding: 5px 12px;
+  transition: all 0.3s ease;
+}
+
+.notification-settings button.active {
+  background-color: #28a745;
+  color: white;
+  border-color: #28a745;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 10px;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .app-header h1 {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+  
+  .app-header p {
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  
+  .task-form {
+    padding: 15px 10px;
+    margin-bottom: 20px;
+  }
+  
+  .task-meta {
+    flex-direction: column;
+  }
+  
+  .task-meta div {
+    margin-right: 0;
+    margin-bottom: 5px;
+  }
+  
+  /* Larger touch targets for mobile */
+  button, .btn {
+    padding: 12px 15px;
+    min-height: 48px;
+    margin: 5px 0;
+    width: 100%;
+  }
+  
+  /* Improve form elements for touch */
+  input, select, textarea {
+    font-size: 16px !important; /* Prevents iOS zoom on focus */
+    min-height: 48px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  
+  /* Add some spacing between list items for better touch targets */
+  .list-group-item {
+    padding: 15px 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* Improve task actions for touch */
+  .task-actions {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    margin-top: 10px;
+  }
+  
+  .btn-action {
+    min-width: 48px;
+    min-height: 48px;
+    margin: 0 5px;
+  }
+  
+  /* Adjust task content for mobile */
+  .task-content {
+    width: 100%;
+  }
+  
+  /* Make notification more visible on mobile */
+  .notification {
+    width: 90%;
+    max-width: none;
+    bottom: 20px;
+    left: 5%;
+    right: 5%;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* Adjust modal for mobile */
+  .modal-dialog {
+    margin: 10px;
+    max-width: calc(100% - 20px);
+  }
+  
+  .modal-body {
+    padding: 15px 10px;
+  }
+  
+  /* Improve form layout on mobile */
+  .row {
+    margin-right: -5px;
+    margin-left: -5px;
+  }
+  
+  .col, .col-md-6 {
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+  
+  .notification-settings {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  /* Show swipe hint on mobile */
+  .swipe-hint {
+    display: block;
+  }
+  
+  /* Add swipe effect styling */
+  .task-item {
+    transition: transform 0.3s ease;
+  }
+  
+  .task-item:active {
+    background-color: rgba(108, 92, 231, 0.05);
   }
 }

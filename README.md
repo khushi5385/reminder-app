@@ -1,4 +1,25 @@
-# Getting Started with Create React App
+# React Reminder App
+
+A beautiful and interactive reminder application built with React. This app helps you keep track of your tasks with sound notifications and an attractive UI.
+
+## Features
+
+- **Task Management**: Create, edit, and delete tasks with ease
+- **Priority Levels**: Set high, medium, or low priority for your tasks
+- **Due Dates**: Set due dates and times for your tasks
+- **Sound Notifications**: Receive audio alerts when tasks are due
+- **Attractive UI**: Modern and responsive design with smooth animations
+- **Data Persistence**: Tasks are saved in your browser's local storage
+- **Task Status**: Visual indicators for completed, overdue, and upcoming tasks
+
+## Technologies Used
+
+- React with TypeScript
+- React Bootstrap for UI components
+- Font Awesome icons
+- Moment.js for date handling
+- use-sound for audio notifications
+- Local Storage for data persistence
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
@@ -38,6 +59,28 @@ If you aren’t satisfied with the build tool and configuration choices, you can
 Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
 
 You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+
+## Usage
+
+1. **Adding a Task**:
+   - Fill in the task details in the form (title, description, due date, priority)
+   - Click "Add Task"
+
+2. **Managing Tasks**:
+   - Mark tasks as complete by clicking the check icon
+   - Edit tasks by clicking the edit icon
+   - Delete tasks by clicking the trash icon
+
+3. **Notifications**:
+   - You'll receive sound notifications when tasks are due
+   - Visual indicators show task status (completed, overdue, due soon)
+
+## Customization
+
+You can customize the app by modifying the CSS files:
+
+- `src/index.css` - Main styling for the app
+- `src/App.css` - Additional animations and responsive adjustments
 
 ## Learn More
 
