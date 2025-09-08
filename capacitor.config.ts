@@ -1,6 +1,13 @@
-import type { CapacitorConfig } from '@capacitor/cli';
+/// <reference types="@capacitor/cli" />
 
-const config: CapacitorConfig = {
+declare const process: {
+  env: {
+    ANDROID_KEYSTORE_PASSWORD?: string;
+    ANDROID_KEYSTORE_ALIAS_PASSWORD?: string;
+  };
+};
+
+const config: import('@capacitor/cli').CapacitorConfig = {
   appId: 'com.reminderapp.app',
   appName: 'Reminder App',
   webDir: 'build',
@@ -12,9 +19,9 @@ const config: CapacitorConfig = {
     allowMixedContent: true,
     buildOptions: {
       keystorePath: 'keystore/reminder-app.keystore',
-      keystorePassword: process.env.ANDROID_KEYSTORE_PASSWORD,
+      keystorePassword: process.env.ANDROID_KEYSTORE_PASSWORD || '',
       keystoreAlias: 'reminder-app',
-      keystoreAliasPassword: process.env.ANDROID_KEYSTORE_ALIAS_PASSWORD,
+      keystoreAliasPassword: process.env.ANDROID_KEYSTORE_ALIAS_PASSWORD || '',
       releaseType: 'AAB'
     }
   },
